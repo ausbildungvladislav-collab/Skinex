@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0b">
+  <title>SKINEX | Virtual Skin Exchange</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./app.js" defer></script>
+  <script src="./admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="market"><span class="brand-mark">S</span> SKINEX</a>
+    <nav>
+      <button data-page="market" class="active"><span class="nav-icon">&#9638;</span> Market</button>
+      <button data-page="portfolio"><span class="nav-icon">&#9672;</span> Portfolio</button>
+      <button data-page="create"><span class="nav-icon">+</span> Create skin</button>
+      <button data-page="profile"><span class="nav-icon">&#9675;</span> Profile</button>
+      <button id="adminNav" data-page="admin" hidden><span class="nav-icon">&#9881;</span> Admin</button>
+    </nav>
+    <div class="side-bottom"><div class="market-live"><i></i> MARKET LIVE</div><small>Virtual economy / No real money</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-brand" data-page="market">SKINEX</button>
+      <div class="crumb" id="crumb">Market overview</div>
+      <div class="head-actions"><div class="credits" id="credits"><span class="nav-icon">&#9672;</span> <span>Connect wallet</span></div><button class="login-btn" id="authBtn">Sign in</button></div>
+    </header>
+    <section id="view" class="view">
+      <div class="title-row"><div><div class="eyebrow">Virtual items / live markets</div><h1>Market overview</h1><div class="muted small">Discover community created skins and trade their tokens.</div></div><button class="primary" data-page="create">+ Create skin</button></div>
+      <div class="stats"><div class="stat"><span>Market volume</span><strong>Loading markets...</strong></div><div class="stat"><span>Listed tokens</span><strong>--</strong></div><div class="stat"><span>Trades executed</span><strong>--</strong></div><div class="stat"><span>Community traders</span><strong>--</strong></div></div>
+      <div class="panel"><div class="empty">Connecting to the SKINEX exchange...</div></div>
+    </section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">&#215;</button><h2 id="modalTitle">Welcome back</h2><p class="muted">Your virtual exchange account</p><form id="authForm"><div id="usernameField" class="field hidden"><label>Username</label><input name="username" minlength="3" maxlength="24"></div><div class="field"><label>Email address</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" minlength="8" required></div><button class="primary wide">Continue</button></form><button class="telegram-btn hidden" id="telegramAuth">Continue with Telegram</button><button class="text-btn" id="switchAuth">New to Skinex? Create account</button><div id="authError" class="error"></div></div></div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>

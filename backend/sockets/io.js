@@ -1,0 +1,1 @@
+let io=null;module.exports={setIo:x=>io=x,get io(){return io}};

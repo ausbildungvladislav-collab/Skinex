@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!backend/.env.example
+backend/data/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backups/
+--/
+*.sqlite
+*.sqlite-*
+.npm-cache/
+npm-debug.log*
